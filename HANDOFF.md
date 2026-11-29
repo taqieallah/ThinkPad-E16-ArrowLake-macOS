@@ -170,6 +170,24 @@ Check the kernel log for "WCL/ARL bring-up: PSR 0, FBC 0, DC 0".
 - Bridge note: `device_commit_files` to `/Volumes/1401/...` only works while the stick is plugged into the M5; if macOS
   says "denied access" the stick is in the laptop. The bridge was disconnected at 11:45.
 
+## Links to keep (user, 2026-11-29)
+- reims (VM GPU, runs on Windows/Linux hosts): https://github.com/steelbrain/reims-vgpu - the user runs macOS 26 in it
+  on Windows 11 on the E16 (Arc 140T Vulkan OK; VT-x had to be turned on; RAM 12G fits the commit limit; the default
+  Tahoe wallpaper drew green/magenta stripes on Arc, another wallpaper fixed it, issue text in chat).
+- macOS 27 "Golden Gate" on reims (experimental PoC: x86_64 XNU + arm64 userland through hao-runtime translation,
+  IPSW 26B131 only): https://github.com/tqmane/reims-golden-gate and the Windows manager
+  https://github.com/tqmane/reims-manager (docs/golden-gate-poc.md).
+- Same laptop, Raptor Lake variant (Core 7 240H, Iris Xe 8086:A7AB) with NootedGreen: 
+  https://github.com/keenerdavid18/thinkpad-e16-gen3-hackintosh - GPU part not usable on Arrow Lake; worth taking:
+  CpuTopologyRebuild 2.0.2 (+55 % single), AppleALC SN6140, VoodooGPIO interrupt patch, YogaSMC, ForbiddenItlwm+
+  BTLEAdvFixup (if AX211), idle-power tools, experimental S0ix sleep.
+- MeowXE3 (new 2026-11-23: ordered frames 0063, skip unfinished 0064, WindowServer stops waiting 0065, GPU min
+  clock 0113, 0104 fix): https://github.com/cuadra8998/MeowXE3
+- Others reviewed: https://github.com/watchthelight-labs/WTLIntelGfx (0.0.48),
+  https://github.com/yusufklncc/intel-gpu-macos-driver (B580 dGPU, HybridPM skips 0xC5),
+  https://github.com/VedCloud/Meteor-Lake-Xe-LPG-Metal-Graphics (i915, Meteor Lake),
+  https://github.com/AFK-surf/xnulinux (XNU on arm64 Linux, not x86).
+
 ## Setup
 - **The user:** Egyptian Arabic, **always reply in Arabic**.
   - Sends photos of the screen.
