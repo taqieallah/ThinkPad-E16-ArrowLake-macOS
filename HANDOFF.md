@@ -186,6 +186,16 @@ Check the kernel log for "WCL/ARL bring-up: PSR 0, FBC 0, DC 0".
 - Reims-Go (Windows GUI for reims, Apache-2.0, wraps the official reims-ctl/qemu-img, prebuilt runtime, data dir off
   C:, disk grow/shrink, restore points, P-core pinning, clipboard + shared folders, imports an existing .qcow2):
   https://github.com/Nwflower/Reims-Go (v0.2.7, 2026-11-29)
+- **Check 2026-11-30:** WTLIntelGfx moved on 11-26 (XeGfx 0.0.48 unchanged): **XeGfxIntelFB 0.10** (release
+  `xeintelfb-0.10`, install.sh/uninstall.sh): boot-guard fix (only the first 120 s clear of a boot ran, so a second
+  start stayed counted and the kext stayed off for good, panel on IONDRVFramebuffer: delete
+  `7C436110-AB2A-4BBB-A880-FE41995C9F82:xeintelfb-starts` if it reads 2) - likely what we hit on 11-22 - and the
+  hardware cursor at any GGTT base. **Plugin N-384:** a texture barrier refreshes the self-read snapshot (fixed
+  rendering faults on a Core Ultra 5 225H; off with 8192 in /Library/GPUBundles/nvmtl/xe-live); WindowServer ran on
+  26.7.3 beta 25G416 with XeGfxAGDC 0.1.1. Readme now lists 255H 7D51 "desktop, frames copied" (#14), 225U 7D41,
+  MeowXE3 "froze the machine" on a 7D51 (that is us), and a new related project hepengfei00/XeMac (7D67 + DP).
+  NullMoth 3.1 (11-23, NVK/translator, boot guard one answer per boot). MeowXE3, E16 Gen3 repo, yusufklncc,
+  VedCloud, change-48: nothing new.
 - Others reviewed: https://github.com/watchthelight-labs/WTLIntelGfx (0.0.48),
   https://github.com/yusufklncc/intel-gpu-macos-driver (B580 dGPU, HybridPM skips 0xC5),
   https://github.com/VedCloud/Meteor-Lake-Xe-LPG-Metal-Graphics (i915, Meteor Lake),
