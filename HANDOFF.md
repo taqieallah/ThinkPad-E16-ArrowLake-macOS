@@ -183,6 +183,9 @@ Check the kernel log for "WCL/ARL bring-up: PSR 0, FBC 0, DC 0".
   BTLEAdvFixup (if AX211), idle-power tools, experimental S0ix sleep.
 - MeowXE3 (new 2026-11-23: ordered frames 0063, skip unfinished 0064, WindowServer stops waiting 0065, GPU min
   clock 0113, 0104 fix): https://github.com/cuadra8998/MeowXE3
+- Reims-Go (Windows GUI for reims, Apache-2.0, wraps the official reims-ctl/qemu-img, prebuilt runtime, data dir off
+  C:, disk grow/shrink, restore points, P-core pinning, clipboard + shared folders, imports an existing .qcow2):
+  https://github.com/Nwflower/Reims-Go (v0.2.7, 2026-11-29)
 - Others reviewed: https://github.com/watchthelight-labs/WTLIntelGfx (0.0.48),
   https://github.com/yusufklncc/intel-gpu-macos-driver (B580 dGPU, HybridPM skips 0xC5),
   https://github.com/VedCloud/Meteor-Lake-Xe-LPG-Metal-Graphics (i915, Meteor Lake),
